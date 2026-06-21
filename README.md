@@ -5,6 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org/)
+[![Status: under review](https://img.shields.io/badge/manuscript-under%20review-orange.svg)]()
+
+> **Manuscript status:** the accompanying paper is currently **under peer review**. Reported numbers are from the submitted manuscript and may change; the publication venue and year will be updated upon acceptance.
 
 ---
 
@@ -112,17 +115,21 @@ MT-OPMNet/
 │   └── default.json          # Training and model hyperparameters
 ├── src/
 │   ├── __init__.py
-│   ├── model.py              # MT-OPMNet architecture with CAAM
-│   ├── dataset.py            # AAH dataset generation and loading
+│   ├── model.py              # Architecture: backbone, CAAM, MT-OPMNet + single-task baselines
+│   ├── dataset.py            # Analytical WDM channel model + AAH dataset generation
 │   ├── losses.py             # Focal loss and uncertainty-weighted loss
 │   ├── trainer.py            # Training loop with early stopping
 │   ├── evaluate.py           # Evaluation metrics and reporting
 │   └── utils.py              # Configuration loading and helpers
+├── tests/                    # pytest unit tests (model, signal model, losses)
+├── scripts/                  # Figure export helpers
 ├── figures/                  # Architecture diagrams and result plots
 ├── results/                  # Training results and metrics
+├── .github/workflows/        # Continuous integration (pytest)
 ├── main.py                   # Main entry point
 ├── requirements.txt          # Python dependencies
-├── setup.py                  # Package installation
+├── pyproject.toml            # Package metadata and build configuration
+├── setup.py                  # setuptools shim
 ├── CITATION.cff              # Citation metadata
 ├── CONTRIBUTING.md           # Contribution guidelines
 ├── LICENSE                   # MIT License
@@ -179,6 +186,20 @@ python main.py --mode eval --checkpoint results/best_model.pt
 python main.py --mode full
 ```
 
+## Tests
+
+Unit tests cover the model (output shapes, parameter count, CAAM toggle),
+the signal model (constellation sizes and unit-power normalisation, AAH
+shape and normalisation), and the loss functions:
+
+```bash
+pip install -e ".[dev]"
+pytest -q
+```
+
+Continuous integration runs the test suite on every push (see
+`.github/workflows/ci.yml`).
+
 ## Configuration
 
 All hyperparameters are defined in `configs/default.json`:
@@ -189,19 +210,28 @@ All hyperparameters are defined in `configs/default.json`:
         "n_symbols": 4096,
         "n_bins": 100,
         "n_realisations": 5,
+        "seed": 42,
+        "train_ratio": 0.70,
+        "val_ratio": 0.15,
         "osnr_range": [10.0, 30.0],
+        "osnr_step": 2.0,
         "modulation_formats": ["QPSK", "8QAM", "16QAM", "32QAM", "64QAM"],
         "symbol_rates_gbd": [28, 64],
+        "launch_powers_dbm": [-2, 0, 2, 3, 4],
         "distances_km": [500, 1000, 1500, 2000, 2500, 3000],
-        "launch_powers_dbm": [-2, 0, 2, 3, 4]
+        "augmentation_std": 0.01
     },
     "wdm": {
         "n_channels": 9,
+        "channel_spacing_ghz": 50,
+        "centre_wavelength_nm": 1550,
         "span_length_km": 80,
         "fibre_attenuation_db_per_km": 0.2,
         "fibre_dispersion_ps_per_nm_per_km": 17.0,
         "nonlinear_coefficient_per_w_per_km": 1.3,
-        "edfa_noise_figure_db": 5.5
+        "edfa_noise_figure_db": 5.5,
+        "reference_bandwidth_nm": 0.1,
+        "laser_linewidth_khz": 100
     },
     "model": {
         "n_classes": 5,
@@ -357,16 +387,18 @@ Performance summary at 28 GBd (paper Tables III–VI):
 If you use this code in your research, please cite:
 
 ```bibtex
-@article{alkarawi2025mtopmnet,
-  title     = {MT-OPMNet: Attention-Enhanced Multi-Task Deep Learning for Joint
-               OSNR Estimation and Modulation Format Recognition in Elastic
-               Optical Networks},
-  author    = {Al-Karawi, Yassir Ameen Ahmed and Alhumaima, Raad S. and
-               Al-Raweshidy, Hamed},
-  journal   = {IEEE Access},
-  year      = {2025}
+@unpublished{alkarawi2025mtopmnet,
+  title  = {MT-OPMNet: Attention-Enhanced Multi-Task Deep Learning for Joint
+            OSNR Estimation and Modulation Format Recognition in Elastic
+            Optical Networks},
+  author = {Al-Karawi, Yassir Ameen Ahmed and Alhumaima, Raad S. and
+            Al-Raweshidy, Hamed},
+  note   = {Manuscript under review},
+  year   = {2025}
 }
 ```
+
+> The BibTeX entry will be updated to the published reference (venue, volume, pages, DOI) once the manuscript is accepted.
 
 ## License
 

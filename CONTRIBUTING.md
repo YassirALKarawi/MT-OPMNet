@@ -4,13 +4,23 @@ Thanks for your interest in improving this project.
 
 ## Current Scope
 
-This repository is currently in a documentation-first research snapshot stage. The full implementation is planned for a later release.
+This repository contains the reference implementation (model, analytical
+signal/channel model, training, and evaluation) together with the figures and
+documentation for the accompanying manuscript.
 
-At this stage, the most useful contributions are:
+Useful contributions include:
 
+- bug fixes and reproducibility improvements,
+- additional unit tests,
 - documentation improvements,
-- issue triage and clarification,
-- reproducibility and packaging suggestions.
+- packaging and CI suggestions.
+
+Please run the test suite before opening a pull request:
+
+```bash
+pip install -e ".[dev]"
+pytest -q
+```
 
 ## Before You Open an Issue
 
