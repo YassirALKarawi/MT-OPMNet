@@ -94,6 +94,7 @@ def compute_metrics(results: dict) -> dict:
             mfi_t, mfi_p,
             target_names=MODULATION_FORMATS,
             output_dict=True,
+            zero_division=0,
         ),
     }
     return metrics

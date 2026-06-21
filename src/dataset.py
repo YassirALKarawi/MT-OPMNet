@@ -42,20 +42,15 @@ def _16qam_constellation():
 
 
 def _32qam_constellation():
-    """Cross-32QAM constellation, normalised to unit average power."""
-    points = []
-    for i in range(-3, 4, 2):
-        for q in range(-3, 4, 2):
-            if abs(i) + abs(q) <= 6:
-                points.append(i + 1j * q)
-    # Pad to 32 with outer corners if needed
-    extra = [(-5 + 1j), (-5 - 1j), (5 + 1j), (5 - 1j),
-             (-1 + 5j), (1 + 5j), (-1 - 5j), (1 - 5j)]
-    for p in extra:
-        if len(points) >= 32:
-            break
-        points.append(p)
-    c = np.array(points[:32])
+    """Standard cross-32QAM, normalised to unit average power.
+
+    The 6x6 grid {-5,-3,-1,1,3,5}^2 (36 points) with the four corner points
+    (+-5, +-5) removed, giving exactly 32 points with four-fold symmetry.
+    """
+    levels = np.array([-5, -3, -1, 1, 3, 5], dtype=np.float64)
+    grid = np.array([i + 1j * q for i in levels for q in levels])  # 36 points
+    corners = {5 + 5j, 5 - 5j, -5 + 5j, -5 - 5j}
+    c = np.array([p for p in grid if p not in corners])  # 32 points
     return c / np.sqrt(np.mean(np.abs(c) ** 2))
 
 
@@ -356,7 +351,7 @@ def create_dataloaders(cfg):
             batch_size=batch_size,
             shuffle=(name == "train"),
             num_workers=0,
-            pin_memory=True,
+            pin_memory=torch.cuda.is_available(),
         )
 
     return loaders["train"], loaders["val"], loaders["test"], osnr_stats

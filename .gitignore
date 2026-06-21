@@ -37,7 +37,8 @@ Thumbs.db
 .env.*
 
 # Data/artifacts (local)
-/results/*.json
+/results/*
+!/results/.gitkeep
 /figures/*.png
 /checkpoints/
 /logs/
