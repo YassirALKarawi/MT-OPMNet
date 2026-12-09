@@ -5,9 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org/)
-[![Status: under review](https://img.shields.io/badge/manuscript-under%20review-orange.svg)]()
+[![Paper: IET Networks 2026](https://img.shields.io/badge/paper-IET%20Networks%202026-00629B.svg)](https://doi.org/10.1049/ntw2.70038)
 
-> **Manuscript status:** the accompanying paper is currently **under peer review**. Reported numbers are from the submitted manuscript and may change; the publication venue and year will be updated upon acceptance.
+> **Paper:** published in *IET Networks*, vol. 15, no. 1, e70038, 2026 (open access). DOI: [10.1049/ntw2.70038](https://doi.org/10.1049/ntw2.70038)
 
 ---
 
@@ -387,18 +387,21 @@ Performance summary at 28 GBd (paper Tables III–VI):
 If you use this code in your research, please cite:
 
 ```bibtex
-@unpublished{alkarawi2025mtopmnet,
-  title  = {MT-OPMNet: Attention-Enhanced Multi-Task Deep Learning for Joint
-            OSNR Estimation and Modulation Format Recognition in Elastic
-            Optical Networks},
-  author = {Al-Karawi, Yassir Ameen Ahmed and Alhumaima, Raad S. and
-            Al-Raweshidy, Hamed},
-  note   = {Manuscript under review},
-  year   = {2025}
+@article{alkarawi2026mtopmnet,
+  title   = {MT-OPMNet: Attention-Enhanced Multi-Task Deep Learning for Joint
+             OSNR Estimation and Modulation Format Recognition in Elastic
+             Optical Networks},
+  author  = {Al-Karawi, Yassir and Jasim, Ahmed M. and Alhumaima, Raad S. and
+             Al-Raweshidy, Hamed S.},
+  journal = {IET Networks},
+  volume  = {15},
+  number  = {1},
+  pages   = {e70038},
+  year    = {2026},
+  doi     = {10.1049/ntw2.70038}
 }
 ```
 
-> The BibTeX entry will be updated to the published reference (venue, volume, pages, DOI) once the manuscript is accepted.
 
 ## License
 
