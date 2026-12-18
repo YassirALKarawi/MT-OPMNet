@@ -384,6 +384,8 @@ Performance summary at 28 GBd (paper Tables III–VI):
 
 ## Citation
 
+[Article and full text](https://yassiralkarawi.github.io/research/mt-opmnet-deep-learning-optical-monitoring.html) · [BibTeX](https://yassiralkarawi.github.io/research/mt-opmnet-deep-learning-optical-monitoring.bib) · [RIS](https://yassiralkarawi.github.io/research/mt-opmnet-deep-learning-optical-monitoring.ris) · [Software metadata](CITATION.cff)
+
 If you use this code in your research, please cite:
 
 ```bibtex

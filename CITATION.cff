@@ -7,6 +7,7 @@ message: "If you use this software, please cite the accompanying IET Networks ar
 authors:
   - family-names: Al-Karawi
     given-names: Yassir Ameen Ahmed
+    orcid: "https://orcid.org/0000-0003-2959-3893"
     affiliation: University of Diyala, Iraq
   - family-names: Alhumaima
     given-names: Raad S.
@@ -30,6 +31,7 @@ preferred-citation:
   authors:
     - family-names: Al-Karawi
       given-names: Yassir
+      orcid: "https://orcid.org/0000-0003-2959-3893"
     - family-names: Jasim
       given-names: Ahmed M.
     - family-names: Alhumaima
