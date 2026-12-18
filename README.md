@@ -384,9 +384,13 @@ Performance summary at 28 GBd (paper Tables III–VI):
 
 ## Citation
 
+**[Software v1.0.1 on Zenodo](https://doi.org/10.5281/zenodo.25399682)** · [GitHub release](https://github.com/YassirALKarawi/MT-OPMNet/releases/tag/v1.0.1) · [Research record](https://yassiralkarawi.github.io/publications.html#software-mt-opmnet)
+
+Journal article · [MT-OPMNet: Attention-Enhanced Multi-Task Deep Learning for Joint OSNR Estimation and Modulation Format Recognition in Elastic Optical Networks](https://doi.org/10.1049/ntw2.70038)
+
 [Article and full text](https://yassiralkarawi.github.io/research/mt-opmnet-deep-learning-optical-monitoring.html) · [BibTeX](https://yassiralkarawi.github.io/research/mt-opmnet-deep-learning-optical-monitoring.bib) · [RIS](https://yassiralkarawi.github.io/research/mt-opmnet-deep-learning-optical-monitoring.ris) · [Software metadata](CITATION.cff)
 
-If you use this code in your research, please cite:
+For the published results, cite the article separately.
 
 ```bibtex
 @article{alkarawi2026mtopmnet,
